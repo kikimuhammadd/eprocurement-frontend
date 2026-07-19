@@ -26,7 +26,9 @@ apiClient.interceptors.request.use(
 apiClient.interceptors.response.use(
   (response) => response,
   (error: AxiosError) => {
-    if (error.response?.status === 401) {
+    if (error.response?.status === 401 &&
+      !error.config?.url?.includes("/auth/login")
+    ) {
       // handle akses tidak sah
       localStorage.removeItem("auth_token");
       window.location.href = "/login";
